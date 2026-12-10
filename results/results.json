@@ -1,0 +1,12 @@
+{
+  "n_bins": 256,
+  "entropy_sep12": 3.1503,
+  "entropy_sep160": 3.2107,
+  "pairdist_sep12": 7.688,
+  "pairdist_sep160": 81.685,
+  "matched_entropy": 3.2107,
+  "pairdist_uni_matched": 6.762,
+  "pairdist_bi_matched": 51.685,
+  "spearman_unimodal": 1.0,
+  "spearman_bimodal": 0.0651
+}

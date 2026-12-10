@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entropy Versus Bin Distance for Action Token Uncertainty</title>
+<style>
+body{font:17px/1.55 Georgia,serif;max-width:760px;margin:2.2rem auto;padding:0 1rem;color:#111}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse}td{border:1px solid #bbb;padding:.25rem .6rem;font:15px ui-monospace,Menlo,monospace}
+img,video{max-width:100%;height:auto}.note{background:#f4f4f4;padding:.7rem 1rem;border-left:4px solid #999}
+a{color:#0b4f9c}footer{margin-top:2.5rem;color:#555;font-size:.9rem}
+</style></head><body>
+<h1>Entropy Versus Bin Distance for Action Token Uncertainty</h1>
+<p>A toy on synthetic action token distributions showing that entropy stays flat as two action modes move apart, while a simple distance-aware spread grows, and where that spread also has a blind spot.</p>
+<p class="note">A small toy illustration on synthetic data. Inspired by Kweon et al., AUC-CoT: Action-Uncertainty-Conditioned Chain-of-Thought Reasoning for Vision-Language-Action Models (arXiv:2612.03209).
+It is not a reproduction of that paper and does not use its data or results.</p>
+<h2>What the demo does</h2><p>The script builds synthetic categorical distributions over 256 ordered bins for one action token (a toy choice). It compares Shannon entropy with a simple distance-aware spread, the expected absolute bin distance between two independent draws. That spread is the toy&#x27;s own choice, not the paper&#x27;s metric. Panel A moves two narrow peaks apart and plots both measures. Panel B scatters 600 single-peak and 600 two-peak random distributions and marks a single-peak and a two-peak distribution with the same entropy. The script prints and saves to results/results.json the values at two separations, the distances for the equal-entropy pair, and the Spearman correlation between the two measures within each family. The toy also shows a limitation: one very wide peak can get as large a distance-aware spread as two separate peaks. Everything is synthetic, with a fixed seed, and runs in a few seconds.</p>
+<h2>What it showed (synthetic data, one toy setup)</h2>
+<table><tr><td>Number of ordered action bins</td><td>256</td></tr><tr><td>Entropy, two peaks 12 bins apart (nats)</td><td>3.1503</td></tr><tr><td>Entropy, two peaks 160 bins apart (nats)</td><td>3.2107</td></tr><tr><td>Expected bin distance, peaks 12 bins apart (bins)</td><td>7.688</td></tr><tr><td>Expected bin distance, peaks 160 bins apart (bins)</td><td>81.685</td></tr><tr><td>Shared entropy of the matched pair (nats)</td><td>3.2107</td></tr><tr><td>Expected bin distance, one peak, matched (bins)</td><td>6.762</td></tr><tr><td>Expected bin distance, two peaks, matched (bins)</td><td>51.685</td></tr><tr><td>Spearman, entropy vs bin distance, one peak</td><td>1.0</td></tr><tr><td>Spearman, entropy vs bin distance, two peaks</td><td>0.0651</td></tr></table>
+<ul><li>In this toy run, two narrow peaks (width 3.0 bins) were moved from 12 bins apart to 160 bins apart. Entropy changed only from 3.150 to 3.211 nats.</li><li>Over the same move, the expected bin distance between two independent draws rose from 7.69 to 81.68 bins.</li><li>At an equal entropy of 3.211 nats, a single peak (width 6.00) had an expected bin distance of 6.76 bins, while two separate peaks had 51.68 bins.</li><li>Among the synthetic single-peak distributions, entropy and bin distance ranked them the same way (Spearman 1.000). Among the two-peak distributions they barely agreed (Spearman 0.065).</li></ul>
+<p><img src="figure.png" alt="Figure from the demo run (synthetic data)"></p>
+
+<h2>Limits</h2><ul><li>Everything is synthetic data the code generates, with one fixed seed (seed 0) and one toy setup of 256 bins for a single action token. It uses none of the paper&#x27;s data or models.</li><li>The distance-aware spread (expected absolute bin distance) is the toy&#x27;s own choice, not the paper&#x27;s metric. So this is not a test of their method.</li><li>The toy measure has its own blind spot. One very wide peak can get as large a spread as two separate peaks, so a large value does not by itself mean two distinct candidate actions.</li></ul>
+<h2>A small project we could try</h2>
+<p><strong>Separated Modes or One Wide Mode in Action Token Uncertainty</strong>. When a distance-aware action uncertainty score is high, is that usually because the action distribution has separate modes or because it has one wide mode? Does that difference predict when reasoning before acting changes the chosen action?</p>
+<ol><li>Week 1: extend the synthetic toy with a time axis and a simple threshold gate, and sweep the threshold and window size.</li><li>Week 2: log per-token action distributions from an open token-based VLA on a few LIBERO episodes.</li><li>Week 3: label high-uncertainty steps as separated modes or one wide mode, and check where reasoning changes the action.</li><li>Week 4: write a short note with figures and a shared notebook, and list open questions.</li></ol>
+<p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
+<h2>Code</h2><p><a href="https://github.com/aarushkandukoori/action-bin-distance-uncertainty-3209">https://github.com/aarushkandukoori/action-bin-distance-uncertainty-3209</a> (MIT license). Run it with
+<code>python3 src/run_demo.py</code>.</p>
+<footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
+</body></html>
